@@ -18,6 +18,7 @@ export XBTFX_API_KEY="xbtfx_live_your_key_here"
 | [curl](curl/) | `curl/` | Every endpoint as a shell one-liner |
 | [Python](python/) | `python/` | Full examples with error handling |
 | [JavaScript](javascript/) | `javascript/` | Node.js examples using native fetch |
+| [Go](go/) | `go/` | Idiomatic Go with gorilla/websocket |
 
 ## API Base URL
 
