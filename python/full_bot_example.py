@@ -102,9 +102,16 @@ def open_position(spec):
         "tp": tp,
     }, idempotency_key=f"bot-{SYMBOL}-{int(time.time())}")
 
-    print(f"  Filled @ {result['price']} (deal {result['deal']})")
+    print(f"  Status: {result['status']} (retcode {result.get('retcode')})")
+    if 'price' in result:
+        print(f"  Filled @ {result['price']}")
+    if 'deal' in result:
+        print(f"  Deal: {result['deal']}")
     print(f"  SL: {sl}  TP: {tp}")
-    return result["order"]
+    ticket = result.get("order")
+    if not ticket:
+        raise RuntimeError("Could not determine position ticket from trade response")
+    return ticket
 
 
 async def monitor_position(ticket, duration_sec=15):
@@ -155,7 +162,11 @@ async def monitor_position(ticket, duration_sec=15):
     # Close after monitoring period
     print(f"\n--- Closing ticket {ticket} ---")
     close = api_post("/v1/close", {"ticket": ticket})
-    print(f"  Closed @ {close['price']} (deal {close['deal']})")
+    print(f"  Status: {close['status']} (retcode {close.get('retcode')})")
+    if 'price' in close:
+        print(f"  Closed @ {close['price']}")
+    if 'deal' in close:
+        print(f"  Deal: {close['deal']}")
 
     account = api_get("/v1/account")
     print(f"  Balance: ${account['balance']:.2f}")

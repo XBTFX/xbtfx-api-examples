@@ -103,9 +103,19 @@ func main() {
 		os.Exit(1)
 	}
 	fmt.Printf("  Status: %s\n", result["status"])
-	fmt.Printf("  Deal: %.0f\n", result["deal"])
-	fmt.Printf("  Price: %v\n", result["price"])
-	ticket := result["order"].(float64)
+	fmt.Printf("  Retcode: %v\n", result["retcode"])
+	if deal, ok := result["deal"]; ok {
+		fmt.Printf("  Deal: %.0f\n", deal)
+	}
+	if price, ok := result["price"]; ok {
+		fmt.Printf("  Price: %v\n", price)
+	}
+	orderVal, ok := result["order"]
+	if !ok || orderVal == nil {
+		fmt.Fprintln(os.Stderr, "  Could not determine position ticket from response. Exiting.")
+		os.Exit(1)
+	}
+	ticket := orderVal.(float64)
 	fmt.Printf("  Ticket: %.0f\n\n", ticket)
 
 	// 3. Modify SL/TP
@@ -149,8 +159,14 @@ func main() {
 		os.Exit(1)
 	}
 	fmt.Printf("  Status: %s\n", close["status"])
-	fmt.Printf("  Deal: %.0f\n", close["deal"])
-	fmt.Printf("  Price: %v\n\n", close["price"])
+	fmt.Printf("  Retcode: %v\n", close["retcode"])
+	if deal, ok := close["deal"]; ok {
+		fmt.Printf("  Deal: %.0f\n", deal)
+	}
+	if price, ok := close["price"]; ok {
+		fmt.Printf("  Price: %v\n", price)
+	}
+	fmt.Println()
 
 	// 6. Final account state
 	account, _ := get("/v1/account")

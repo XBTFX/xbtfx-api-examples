@@ -44,7 +44,17 @@ TRADE=$(curl -s -X POST "$API/v1/trade" \
   -H "Idempotency-Key: curl-example-$(date +%s)" \
   -d '{"symbol":"EURUSD","side":"buy","volume":0.01}')
 echo "$TRADE" | python3 -m json.tool
-TICKET=$(echo "$TRADE" | python3 -c "import sys,json; print(json.load(sys.stdin)['order'])")
+TICKET=$(echo "$TRADE" | python3 -c "import sys,json; r=json.load(sys.stdin); print(r.get('order',''))")
+if [ -z "$TICKET" ]; then
+  echo "  'order' not in trade response, fetching from positions..."
+  TICKET=$(curl -s "$API/v1/positions" -H "$AUTH" | \
+    python3 -c "import sys,json; ps=json.load(sys.stdin)['positions']; print(ps[-1]['ticket'] if ps else '')")
+fi
+if [ -z "$TICKET" ]; then
+  echo "  ERROR: Could not determine ticket. Stopping."
+  exit 1
+fi
+echo "  Using ticket: $TICKET"
 
 echo ""
 echo "=== Modify SL/TP ==="

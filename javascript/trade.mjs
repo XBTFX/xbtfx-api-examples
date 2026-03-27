@@ -59,9 +59,14 @@ const result = await post(
   `example-open-${Date.now()}`
 );
 console.log(`  Status: ${result.status}`);
-console.log(`  Deal: ${result.deal}`);
-console.log(`  Price: ${result.price}`);
+console.log(`  Retcode: ${result.retcode}`);
+if (result.deal) console.log(`  Deal: ${result.deal}`);
+if (result.price) console.log(`  Price: ${result.price}`);
 const ticket = result.order;
+if (!ticket) {
+  console.error("  Could not determine position ticket from response. Exiting.");
+  process.exit(1);
+}
 console.log(`  Ticket: ${ticket}\n`);
 
 // 3. Modify SL/TP
@@ -85,8 +90,10 @@ if (pos) {
 console.log(`Closing ticket ${ticket}...`);
 const close = await post("/v1/close", { ticket });
 console.log(`  Status: ${close.status}`);
-console.log(`  Deal: ${close.deal}`);
-console.log(`  Price: ${close.price}\n`);
+console.log(`  Retcode: ${close.retcode}`);
+if (close.deal) console.log(`  Deal: ${close.deal}`);
+if (close.price) console.log(`  Price: ${close.price}`);
+console.log();
 
 // 6. Final account state
 const account = await get("/v1/account");

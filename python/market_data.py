@@ -58,7 +58,6 @@ def main():
 
     print(f"\nForex pairs: {len(forex)}")
     for s in sorted(forex, key=lambda x: x["name"])[:10]:
-        spread_pips = s["spread"] * s["point"] * (10 ** (s["digits"] - 1))
         print(f"  {s['name']:8} bid={s['bid']:<10} ask={s['ask']:<10} spread={s['spread']}")
 
     # Detailed spec for one symbol

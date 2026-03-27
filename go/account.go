@@ -88,13 +88,11 @@ func main() {
 	fmt.Println()
 
 	// Recent history
-	req, _ := http.NewRequest("GET", apiURL+"/v1/history?period=last_week", nil)
-	req.Header.Set("Authorization", "Bearer "+apiKey)
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-	body, _ := io.ReadAll(resp.Body)
-	var history map[string]any
-	json.Unmarshal(body, &history)
+	history, err := get("/v1/history?period=last_week")
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "History error: %v\n", err)
+		return
+	}
 
 	count := history["count"].(float64)
 	fmt.Printf("Deals (last week): %.0f\n", count)

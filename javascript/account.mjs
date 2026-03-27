@@ -22,7 +22,7 @@ async function get(path, params) {
 const status = await get("/v1/auth/status");
 console.log(`Login: ${status.login}`);
 console.log(`Margin mode: ${status.margin_mode}`);
-console.log(`Permissions: ${status.permissions.join(", ")}`);
+console.log(`Permissions: ${status.permissions}`);
 console.log(`Tier: ${status.tier}\n`);
 
 const account = await get("/v1/account");

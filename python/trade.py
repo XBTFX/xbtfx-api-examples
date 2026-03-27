@@ -59,9 +59,15 @@ def main():
     }, idempotency_key=f"example-open-{int(time.time())}")
 
     print(f"  Status: {result['status']}")
-    print(f"  Deal: {result['deal']}")
-    print(f"  Price: {result['price']}")
-    ticket = result["order"]
+    print(f"  Retcode: {result.get('retcode')}")
+    if 'deal' in result:
+        print(f"  Deal: {result['deal']}")
+    if 'price' in result:
+        print(f"  Price: {result['price']}")
+    ticket = result.get("order")
+    if not ticket:
+        print("  Could not determine position ticket from response. Exiting.")
+        return
     print(f"  Ticket: {ticket}")
     print()
 
@@ -91,8 +97,11 @@ def main():
     print(f"Closing ticket {ticket}...")
     close = post("/v1/close", {"ticket": ticket})
     print(f"  Status: {close['status']}")
-    print(f"  Deal: {close['deal']}")
-    print(f"  Price: {close['price']}")
+    print(f"  Retcode: {close.get('retcode')}")
+    if 'deal' in close:
+        print(f"  Deal: {close['deal']}")
+    if 'price' in close:
+        print(f"  Price: {close['price']}")
     print()
 
     # 6. Final account state
