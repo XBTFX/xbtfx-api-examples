@@ -1,0 +1,8 @@
+{
+  "name": "xbtfx-api-examples",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
