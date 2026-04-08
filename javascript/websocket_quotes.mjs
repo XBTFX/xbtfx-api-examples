@@ -11,7 +11,7 @@
 
 import WebSocket from "ws";
 
-const WS_URL = "wss://interface.xbtfx.com/v1/ws";
+const WS_URL = "wss://ws.xbtfx.com/v1/ws";
 const API_KEY = process.env.XBTFX_API_KEY;
 if (!API_KEY) throw new Error("Set XBTFX_API_KEY environment variable");
 

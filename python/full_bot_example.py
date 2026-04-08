@@ -19,7 +19,7 @@ import requests
 import websockets
 
 API_URL = "https://interface.xbtfx.com"
-WS_URL = "wss://interface.xbtfx.com/v1/ws"
+WS_URL = "wss://ws.xbtfx.com/v1/ws"
 API_KEY = os.environ["XBTFX_API_KEY"]
 HEADERS = {
     "Authorization": f"Bearer {API_KEY}",

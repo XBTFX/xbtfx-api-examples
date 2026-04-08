@@ -20,7 +20,7 @@ import (
 	"github.com/gorilla/websocket"
 )
 
-const wsURL = "wss://interface.xbtfx.com/v1/ws"
+const wsURL = "wss://ws.xbtfx.com/v1/ws"
 
 var apiKey = os.Getenv("XBTFX_API_KEY")
 

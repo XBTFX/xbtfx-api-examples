@@ -16,7 +16,7 @@ import signal
 
 import websockets
 
-WS_URL = "wss://interface.xbtfx.com/v1/ws"
+WS_URL = "wss://ws.xbtfx.com/v1/ws"
 API_KEY = os.environ["XBTFX_API_KEY"]
 SYMBOLS = ["EURUSD", "GBPUSD", "XAUUSD"]
 
